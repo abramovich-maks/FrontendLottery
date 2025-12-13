@@ -11,7 +11,9 @@ import { useApi } from '../../composables/useApi';
 import { ButtonsContainer, Container, Input } from './PlayPage.styles';
 
 const NUMBER_OF_INPUTS = 6;
-const getRandomBetween1to99 = () => Math.floor(Math.random() * 99) + 1;
+const MIN_VALUE = 1;
+const MAX_VALUE = 99;
+const getRandomBetweenMinMax = () => Math.floor(Math.random() * MAX_VALUE) + 1;
 
 export const PlayPage = () => {
   const [inputs, setInputs] = useState<string[]>(Array(NUMBER_OF_INPUTS).fill(''));
@@ -49,10 +51,12 @@ export const PlayPage = () => {
   };
 
   const fillRandom = () => {
-    const randomInputs = Array.from({ length: NUMBER_OF_INPUTS }, () =>
-      getRandomBetween1to99(),
-    );
-    setInputs(randomInputs.map(String));
+    const uniqueRandomNumbers = new Set();
+    while (uniqueRandomNumbers.size < NUMBER_OF_INPUTS) {
+      const randomNumber = getRandomBetweenMinMax();
+      uniqueRandomNumbers.add(randomNumber);
+    }
+    setInputs(Array.from(uniqueRandomNumbers).map(String));
   };
 
   if (!isLoggedIn) return null;
